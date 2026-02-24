@@ -8,45 +8,93 @@ function Products1() {
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
-    if (!user) {
+    if (!user || !user.approved) {
       navigate("/login");
       return;
     }
 
-    if (!user.approved) {
-      alert("You are not approved by Admin");
-      navigate("/login");
-      return;
-    }
-
-    // Fetch only approved products
     const approvedProducts =
       JSON.parse(localStorage.getItem("approvedProducts")) || [];
 
     setProducts(approvedProducts);
-  }, []);
+  }, [navigate]);
+
+  const addToCart = (product) => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existingItem = cart.find((item) => item.id === product.id);
+
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        image: product.image,
+        quantity: 1,
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to Cart");
+  };
 
   return (
-    <div>
-      <h2>User Approved Products</h2>
+    <div style={{ padding: "20px" }}>
+      {/* 🔥 Navigation Buttons */}
+      <div style={{ marginBottom: "20px" }}>
+        <button onClick={() => navigate("/")}>Home</button>
+        <button
+          onClick={() => navigate("/cart")}
+          style={{ marginLeft: "10px" }}
+        >
+          Cart
+        </button>
+      </div>
+
+      <h2>Approved Products</h2>
 
       {products.length === 0 ? (
         <p>No Approved Products Available</p>
       ) : (
-        products.map((product) => (
-          <div key={product.id} style={{ marginBottom: "20px" }}>
-            <img
-              src={product.image}
-              alt={product.title}
-              width="120"
-              height="120"
-              style={{ objectFit: "contain" }}
-            />
-            <h4>{product.title}</h4>
-            <p>${product.price}</p>
-            <hr />
-          </div>
-        ))
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "20px",
+          }}
+        >
+          {products.map((product) => (
+            <div
+              key={product.id}
+              style={{
+                border: "1px solid #ccc",
+                padding: "15px",
+                width: "220px",
+                borderRadius: "8px",
+                textAlign: "center",
+              }}
+            >
+              <img
+                src={product.image}
+                alt={product.title}
+                style={{
+                  width: "150px",
+                  height: "150px",
+                  objectFit: "contain",
+                }}
+              />
+
+              <h4>{product.title}</h4>
+              <p>Price: ${product.price}</p>
+
+              <button onClick={() => addToCart(product)}>
+                Add to Cart
+              </button>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

@@ -11,7 +11,6 @@ function Signup() {
 
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Check if user already exists
     const userExists = users.find((user) => user.email === email);
 
     if (userExists) {
@@ -19,13 +18,12 @@ function Signup() {
       return;
     }
 
-    const newUser = {
+    users.push({
       email,
       password,
-      approved: false, // important for admin approval
-    };
+      approved: false,
+    });
 
-    users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
     alert("Signup successful! Wait for admin approval.");
@@ -33,33 +31,24 @@ function Signup() {
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h2>User Signup</h2>
-
+    <div>
+      <h2>Sign Up</h2>
       <form onSubmit={handleSignup}>
-        <div>
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
-
-        <div style={{ marginTop: "10px" }}>
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-
-        <div style={{ marginTop: "15px" }}>
-          <button type="submit">Signup</button>
-        </div>
+        <input
+          type="email"
+          placeholder="Enter Email"
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <br /><br />
+        <input
+          type="password"
+          placeholder="Enter Password"
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        <br /><br />
+        <button type="submit">Register</button>
       </form>
     </div>
   );

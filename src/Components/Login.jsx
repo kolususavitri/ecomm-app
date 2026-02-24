@@ -21,44 +21,34 @@ function Login() {
     }
 
     if (!validUser.approved) {
-      alert("You are not approved by Admin yet!");
+      alert("Not Approved by Admin");
       return;
     }
 
-    // Store logged in user
     localStorage.setItem("loggedInUser", JSON.stringify(validUser));
-
     navigate("/products");
+    window.location.reload();
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h2>User Login</h2>
-
+    <div>
+      <h2>Login</h2>
       <form onSubmit={handleLogin}>
-        <div>
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
-
-        <div style={{ marginTop: "10px" }}>
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-
-        <div style={{ marginTop: "15px" }}>
-          <button type="submit">Login</button>
-        </div>
+        <input
+          type="email"
+          placeholder="Enter Email"
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <br /><br />
+        <input
+          type="password"
+          placeholder="Enter Password"
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        <br /><br />
+        <button type="submit">Login</button>
       </form>
     </div>
   );
